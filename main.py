@@ -19,7 +19,7 @@ st.title("ChatPDF")
 st.write("---")
 
 #파일업로드
-uploaded_file = st.file_uploader("Choose a file")
+uploaded_file = st.file_uploader("Choose a file", type=['pdf'])
 st.write("---")
 
 
