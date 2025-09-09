@@ -65,4 +65,5 @@ if uploaded_file is not None:
                 retriever=db.as_retriever(), llm=llm
             )
             result = qa_chain.invoke({"query": question})
+
             st.write(result["result"])
