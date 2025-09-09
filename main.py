@@ -3,7 +3,8 @@
 # load_dotenv()
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_chroma import Chroma
+# from langchain_chroma import Chroma
+from langchain.vectorstores import FAISS
 from langchain_openai import OpenAIEmbeddings
 from langchain_openai import ChatOpenAI
 from langchain.chains import RetrievalQA
@@ -49,8 +50,9 @@ if uploaded_file is not None:
     embeddings_model = OpenAIEmbeddings(model="text-embedding-3-large")
 
     #load it into Chroma
-    db = Chroma.from_documents(texts, embeddings_model)
 
+    # db = Chroma.from_documents(texts, embeddings_model)
+    db = FAISS.from_documents(texts, embeddings_model)
     st.header("PDF에게 질문해보세요!")
     
     #Question
